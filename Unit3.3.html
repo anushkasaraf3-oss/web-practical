@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Defined Functions and Scope</title>
+</head>
+<body>
+
+<h2>JavaScript User Defined Functions & Scope</h2>
+<p id="output"></p>
+
+<script>
+    let text = "";
+
+    // 🔹 User-defined function using parameters
+    function add(a, b) {
+        return a + b;
+    }
+
+    // 🔹 Invoking the function
+    let sum = add(10, 20);
+    text += "Sum using function: " + sum + "<br><br>";
+
+    // 🔹 Demonstrating var scope
+    function varScope() {
+        var x = 10;
+        if (true) {
+            var x = 20;   // same variable (function scope)
+            text += "Inside if (var): x = " + x + "<br>";
+        }
+        text += "Outside if (var): x = " + x + "<br><br>";
+    }
+    varScope();
+
+    // 🔹 Demonstrating let scope
+    function letScope() {
+        let y = 10;
+        if (true) {
+            let y = 20;   // different variable (block scope)
+            text += "Inside if (let): y = " + y + "<br>";
+        }
+        text += "Outside if (let): y = " + y + "<br><br>";
+    }
+    letScope();
+
+    // 🔹 Demonstrating const scope
+    function constScope() {
+        const z = 30;
+        text += "Constant value (const): z = " + z + "<br>";
+        // z = 40; ❌ Error: const value cannot be changed
+    }
+    constScope();
+
+    //
